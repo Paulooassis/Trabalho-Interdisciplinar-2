@@ -136,7 +136,7 @@ form button + button {
     margin: 0;
     padding: 0;
     font-family: "Nunito", sans-serif;
-    background-image: url('../imagens/pedreiro.png'); /* Imagem de fundo */
+    background-image: url('../imagens/pedreiro.jpg'); /* Imagem de fundo */
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;

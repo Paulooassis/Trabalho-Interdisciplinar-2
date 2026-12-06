@@ -124,7 +124,7 @@ form button[type="submit"]:hover {
     margin: 0;
     padding: 0;
     font-family: "Nunito", sans-serif;
-    background-image: url('../imagens/beco.png'); /* Imagem de fundo */
+    background-image: url('../imagens/beco.jpg'); /* Imagem de fundo */
     background-size: cover; /* Garante que a imagem cubra toda a área */
     background-attachment: fixed; /* Mantém a imagem fixa enquanto o conteúdo rola */
     background-position: center; /* Centraliza a imagem */
@@ -141,7 +141,7 @@ form button[type="submit"]:hover {
     margin: 0;
     padding: 0;
     font-family: "Nunito", sans-serif;
-    background-image: url('../imagens/beco.png'); /* Imagem de fundo */
+    background-image: url('../imagens/beco.jpg'); /* Imagem de fundo */
     background-size: cover; /* Garante que a imagem cubra toda a área */
     background-attachment: fixed; /* Mantém a imagem fixa enquanto o conteúdo rola */
     background-position: center; /* Centraliza a imagem */
