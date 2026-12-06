@@ -43,7 +43,7 @@ public class Fornecedor implements UserDetails {
     @Column(name = "email_corporativo", length = 100, unique = true, nullable = true)
     private String emailCorporativo;
 
-    @Column(name = "senha_fornecedor", length = 50, nullable = true)
+    @Column(name = "senha_fornecedor", length = 255, nullable = true) // BCrypt gera hash de 60 caracteres (CR-001)
     private String senhaFornecedor;
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)

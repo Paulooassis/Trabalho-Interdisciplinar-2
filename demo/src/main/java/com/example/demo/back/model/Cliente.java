@@ -40,7 +40,7 @@ public class Cliente implements UserDetails {
     @Column(name = "email", length=100, nullable=true)
     private String email;
 
-    @Column(name = "senha", length=50, nullable=true)
+    @Column(name = "senha", length=255, nullable=true) // BCrypt gera hash de 60 caracteres (CR-001)
     private String senha;
 
     @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
