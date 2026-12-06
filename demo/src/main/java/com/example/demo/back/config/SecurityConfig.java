@@ -35,6 +35,9 @@ public class SecurityConfig {
                 .getSharedObject(AuthenticationManagerBuilder.class);
         authenticationManagerBuilder.userDetailsService(combinedUserDetailsService)
                 .passwordEncoder(passwordEncoder());
+        // Sem gerenciador "pai": o pai padrão aponta de volta para este mesmo bean e, com senha
+        // errada, a autenticação entrava em recursão infinita (StackOverflowError).
+        authenticationManagerBuilder.parentAuthenticationManager(null);
         return authenticationManagerBuilder.build();
     }
 
@@ -44,6 +47,11 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(authorize -> authorize
+                        // Front-end estático empacotado no jar, health check e página de erro (CR-002)
+                        .requestMatchers(HttpMethod.GET, "/", "/index.html", "/pages/**", "/assets/**",
+                                "/controller/**", "/favicon.ico").permitAll()
+                        .requestMatchers("/actuator/health/**", "/actuator/info").permitAll()
+                        .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // Libera OPTIONS para CORS
                         .requestMatchers(HttpMethod.OPTIONS, "/servico/**").permitAll() // Libera OPTIONS para /servico
                         .requestMatchers(HttpMethod.OPTIONS, "/obra/**").permitAll() // Libera OPTIONS para /obra
@@ -83,7 +91,8 @@ public class SecurityConfig {
                 .cors(cors -> cors.configurationSource(request -> {
                     var corsConfiguration = new CorsConfiguration();
                     corsConfiguration.setAllowedOrigins(List.of("http://localhost:63342/", "http://127.0.0.1:5500",
-                            "http://localhost:5500", "http://127.0.0.1:5501", "http://127.0.0.1:5502"));
+                            "http://localhost:5500", "http://127.0.0.1:5501", "http://127.0.0.1:5502",
+                            "http://localhost:8080", "http://127.0.0.1:8080"));
                     corsConfiguration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
                     corsConfiguration.setAllowedHeaders(List.of("*"));
                     corsConfiguration.setAllowCredentials(true);
