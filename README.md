@@ -1,5 +1,7 @@
 # Elite construções
 
+[![Pipeline de Implantação](https://github.com/Paulooassis/Trabalho-Interdisciplinar-2/actions/workflows/pipeline.yml/badge.svg?branch=main)](https://github.com/Paulooassis/Trabalho-Interdisciplinar-2/actions/workflows/pipeline.yml)
+
 Nós da Elite contruções, temos como objetivo facilitar os processos envolvidos na gestão de uma obra, com o foco de otimizar serviços e facilitar a comunição entre contrutura e cliente
 
 ## Integrantes
@@ -19,7 +21,58 @@ Nós da Elite contruções, temos como objetivo facilitar os processos envolvido
 
 ## Instruções de utilização
 
-# Script de Banco de Dados para Elite Construções
+## Gerência de Configuração e Evolução de Software (2026)
+
+Trabalho prático da disciplina de Gerência de Configuração e Evolução de Software
+(PUC Minas, Prof. Diego Augusto). Equipe: Paulo Henrique, Rafael Franco, João Gabriel,
+Mirelly Alvarenga, Matheus Gaston e Igor Reis.
+
+| Artefato | Onde está |
+|---|---|
+| Plano de Gerenciamento de Configuração | [`docs/gcs/`](docs/gcs/) |
+| Pipeline de implantação (CI/CD) | [`.github/workflows/pipeline.yml`](.github/workflows/pipeline.yml) |
+| Imagem Docker e Compose | [`demo/Dockerfile`](demo/Dockerfile), [`demo/docker-compose.yml`](demo/docker-compose.yml) |
+| Script de implantação | [`demo/scripts/deploy.sh`](demo/scripts/deploy.sh) |
+| Processo de mudança, branches e versionamento | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
+| Histórico de mudanças | [`CHANGELOG.md`](CHANGELOG.md) |
+
+### Pipeline
+
+Cada commit na `main` executa, no GitHub Actions:
+
+1. **Etapa de Commit**: compilação com Maven, testes de unidade (JUnit 5 + Mockito)
+   e testes de integração (Spring Boot Test + H2); gera o jar.
+2. **Etapa de Teste de Aceitação**: constrói a imagem Docker com o jar, sobe app + MySQL
+   com Docker Compose e executa os testes de aceitação funcionais e não funcionais.
+3. **Etapa de Lançamento**: publica a imagem aprovada no GitHub Container Registry
+   (`ghcr.io/paulooassis/trabalho-interdisciplinar-2`), cria o GitHub Release e faz o
+   smoke test da imagem publicada.
+
+### Como executar
+
+Com Docker (sem instalar Java nem MySQL):
+
+```bash
+cd demo
+docker compose up -d        # baixa a última versão publicada
+# abra http://localhost:8080
+```
+
+Para uma versão específica (ou para voltar a uma versão anterior):
+`./scripts/deploy.sh 1.0.0-b7`.
+
+Em desenvolvimento (Java 21):
+
+```bash
+cd demo
+./mvnw verify                          # build + testes de unidade e integração
+./mvnw spring-boot:run                 # requer MySQL em localhost:3306 (ver variáveis em application.properties)
+```
+
+## Script de Banco de Dados (referência)
+
+> Com o Docker Compose as tabelas são criadas automaticamente pelo Hibernate.
+> O script abaixo continua válido para instalações manuais.
 
 ## Criando o Banco de Dados
 ```sql
@@ -100,6 +153,9 @@ CREATE TABLE gestao_de_obra (
 
 ## Histórico de versões
 
+* 1.0.0 (dez/2026)
+    * Projeto colocado sob Gerência de Configuração: pipeline CI/CD, testes automatizados,
+      container Docker e correção do tamanho da coluna de senha. Detalhes em [CHANGELOG.md](CHANGELOG.md).
 * 0.1.1
     * CHANGE: Atualização das documentações. Código permaneceu inalterado.
 * 0.1.0
